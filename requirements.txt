@@ -1,0 +1,24 @@
+# ---- Web framework ----
+fastapi==0.115.0
+uvicorn[standard]==0.30.6          # ASGI server that actually runs FastAPI
+
+# ---- Settings / config management ----
+pydantic[email]==2.9.2              # [email] extra installs email-validator, needed for EmailStr
+pydantic-settings==2.5.2           # loads .env into typed Python objects
+
+# ---- Database (async stack) ----
+sqlalchemy==2.0.35                 # ORM, async-capable in 2.0
+asyncpg==0.29.0                    # async PostgreSQL driver (used by SQLAlchemy)
+alembic==1.13.3                    # database migrations (version control for your schema)
+
+# ---- AI integration ----
+google-genai==1.75.0                # Gemini API client
+
+# ---- Auth ----
+python-jose[cryptography]==3.3.0   # JWT tokens, used from Day 6 onward
+bcrypt==5.0.0                       # password hashing (NOT passlib -- see app/core/security.py)
+
+# ---- Dev / testing ----
+pytest==8.3.3
+pytest-asyncio==0.24.0
+httpx==0.28.1                      # async test client for FastAPI (bumped: required by google-genai 1.75.0)
